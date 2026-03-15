@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Map - Women Safety Navigator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDcZL5aC0nd2HA8vbA5v2hIfHPhbSHIWIA&libraries=places"></script>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+        
+            <nav class="navbar">
+                <a href="index.html" class="logo">Women Safety <span>Navigator</span></a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="map.html" class="nav-link active">Crime Map</a></li>
+                    <li class="nav-item"><a href="report.html" class="nav-link">Report Incident</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Map Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Safety Map & Route Planner</h1>
+            <p>View crime hotspots and plan the safest route to your destination.</p>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                <div class="map-controls">
+                    <div class="route-planner">
+                        <h3>Plan Safe Route</h3>
+                        <div class="input-group">
+                            <label for="start">Start Point</label>
+                            <input type="text" id="start" placeholder="Enter starting location">
+                        </div>
+                        <div class="input-group">
+                            <label for="end">Destination</label>
+                            <input type="text" id="end" placeholder="Enter destination">
+                        </div>
+                        <div class="input-group">
+                            <label for="time">Time of Travel</label>
+                            <select id="time">
+                                <option value="day">Daytime (6AM-6PM)</option>
+                                <option value="evening">Evening (6PM-10PM)</option>
+                                <option value="night">Night (10PM-6AM)</option>
+                            </select>
+                        </div>
+                        <button id="planRoute" class="btn btn-primary">Plan Safest Route</button>
+                    </div>
+                    <div class="map-legend">
+                        <h3>Safety Legend</h3>
+                        <ul>
+                            <li><span class="legend-color safe"></span> Safe Area</li>
+                            <li><span class="legend-color moderate"></span> Moderate Risk</li>
+                            <li><span class="legend-color high"></span> High Risk</li>
+                            <li><span class="legend-color reported"></span> Recent Report</li>
+                        </ul>
+                        <div class="sos-button">
+                            <button id="sosBtn" class="btn btn-danger">
+                                <i class="fas fa-bell"></i> Emergency SOS
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="map" style="height: 600px; width: 100%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript for Google Map -->
+    <script>
+        let map;
+        let directionsService;
+        let directionsRenderer;
+        let startAutocomplete;
+        let endAutocomplete;
+
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: { lat: 28.6139, lng: 77.2090 }, // Delhi center
+                zoom: 12,
+                mapTypeControl: false
+            });
+
+            directionsService = new google.maps.DirectionsService();
+            directionsRenderer = new google.maps.DirectionsRenderer({
+                map: map
+            });
+
+            // Autocomplete for inputs
+            const startInput = document.getElementById('start');
+            const endInput = document.getElementById('end');
+            startAutocomplete = new google.maps.places.Autocomplete(startInput);
+            endAutocomplete = new google.maps.places.Autocomplete(endInput);
+        }
+
+        document.getElementById('planRoute').addEventListener('click', function () {
+            const start = document.getElementById('start').value;
+            const end = document.getElementById('end').value;
+
+            if (!start || !end) {
+                alert('Please enter both start and destination points.');
+                return;
+            }
+
+            const request = {
+                origin: start,
+                destination: end,
+                travelMode: 'WALKING'
+            };
+
+            directionsService.route(request, function (result, status) {
+                if (status == 'OK') {
+                    directionsRenderer.setDirections(result);
+                    // Here you can add Safety Score logic later
+                    alert('Route plotted successfully!');
+                } else {
+                    alert('Could not find route: ' + status);
+                }
+            });
+        });
+
+        // Load the map
+        window.onload = initMap;
+    </script>
+
+</body>
+</html>

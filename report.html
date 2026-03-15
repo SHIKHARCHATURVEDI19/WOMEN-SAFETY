@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident - Women Safety Navigator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">Women Safety <span>Navigator</span></a>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="map.html" class="nav-link">Crime Map</a></li>
+                    <li class="nav-item"><a href="report.html" class="nav-link active">Report Incident</a></li>
+                    <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
+                    <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Report Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Report a Safety Incident</h1>
+            <p>Your report helps make our community safer for everyone.</p>
+        </div>
+    </section>
+
+    <!-- Report Form -->
+    <section class="report-form-section">
+        <div class="container">
+            <div class="form-container">
+                <form id="incidentForm">
+                    <div class="form-intro">
+                        <h2>Incident Details</h2>
+                        <p>Please provide as much information as you're comfortable sharing. All fields marked with * are required.</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reportType">Type of Incident *</label>
+                        <select id="reportType" name="reportType" required>
+                            <option value="">Select incident type</option>
+                            <option value="harassment">Verbal Harassment</option>
+                            <option value="following">Being Followed</option>
+                            <option value="physical">Physical Assault</option>
+                            <option value="theft">Theft or Robbery</option>
+                            <option value="other">Other Safety Concern</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Date *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Approximate Time *</label>
+                            <input type="time" id="time" name="time" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Location *</label>
+                        <input type="text" id="location" name="location" placeholder="Street address or intersection" required>
+                        <small>Be as specific as possible to help others avoid this area</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" rows="5" required placeholder="Please describe what happened..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="perpetrator">Perpetrator Description (Optional)</label>
+                        <textarea id="perpetrator" name="perpetrator" rows="3" placeholder="Physical description, clothing, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="anonymous" name="anonymous">
+                        <label for="anonymous">Report anonymously</label>
+                    </div>
+                    
+                    <div id="personalInfoSection">
+                        <h3>Your Information (Optional)</h3>
+                        <p>Providing your information helps us follow up if needed, but is not required.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" name="firstName">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" name="lastName">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="contactOk" name="contactOk">
+                        <label for="contactOk">It's OK to contact me about this report</label>
+                    </div>
+                    
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-primary">Submit Report</button>
+                        <p class="disclaimer">By submitting this report, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources">
+        <div class="container">
+            <h2 class="section-title">Safety Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Emergency Contacts</h3>
+                    <p>Local Police: 911</p>
+                    <p>National Domestic Violence Hotline: 1-800-799-7233</p>
+                    <p>National Sexual Assault Hotline: 1-800-656-4673</p>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Safety Guides</h3>
+                    <ul>
+                        <li><a href="#">Personal Safety Tips</a></li>
+                        <li><a href="#">Self-Defense Resources</a></li>
+                        <li><a href="#">Safety Apps Review</a></li>
+                    </ul>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Support Services</h3>
+                    <ul>
+                        <li><a href="#">Local Women's Shelters</a></li>
+                        <li><a href="#">Counseling Services</a></li>
+                        <li><a href="#">Legal Assistance</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Women Safety Navigator</h3>
+                    <p>Empowering women with technology for safer urban mobility and community-driven safety solutions.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="map.html">Crime Map</a></li>
+                        <li><a href="report.html">Report Incident</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> safety@womensafetynav.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Women Safety Navigator. All rights reserved.</p>
+                <div class="theme-toggle">
+                    <span>Dark Mode</span>
+                    <label class="switch">
+                        <input type="checkbox" id="themeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="js/report.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
